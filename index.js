@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-const fs = require('fs');
-const path = require('path');
-const QRCode = require('qrcode');
+const fs = require("fs");
+const path = require("path");
+const QRCode = require("qrcode");
 
 const rawArgs = process.argv.slice(2);
-const DEFAULT_OUTPUT = 'qrcode.png';
+const DEFAULT_OUTPUT = "qrcode.png";
 
 function printHelp() {
   console.log(`
@@ -36,44 +36,44 @@ function parseArgs(args) {
     output: DEFAULT_OUTPUT,
     size: 300,
     margin: 4,
-    color: '#000000',
-    background: '#ffffff',
+    color: "#000000",
+    background: "#ffffff",
     product: null,
     terminal: false,
     help: false,
   };
 
   args.forEach((arg) => {
-    if (arg === '--help' || arg === '-h') {
+    if (arg === "--help" || arg === "-h") {
       parsed.help = true;
       return;
     }
-    if (arg === '--terminal') {
+    if (arg === "--terminal") {
       parsed.terminal = true;
       return;
     }
-    if (arg.startsWith('--output=')) {
-      parsed.output = arg.split('=')[1];
+    if (arg.startsWith("--output=")) {
+      parsed.output = arg.split("=")[1];
       return;
     }
-    if (arg.startsWith('--size=')) {
-      parsed.size = Number(arg.split('=')[1]) || parsed.size;
+    if (arg.startsWith("--size=")) {
+      parsed.size = Number(arg.split("=")[1]) || parsed.size;
       return;
     }
-    if (arg.startsWith('--margin=')) {
-      parsed.margin = Number(arg.split('=')[1]) || parsed.margin;
+    if (arg.startsWith("--margin=")) {
+      parsed.margin = Number(arg.split("=")[1]) || parsed.margin;
       return;
     }
-    if (arg.startsWith('--color=')) {
-      parsed.color = arg.split('=')[1] || parsed.color;
+    if (arg.startsWith("--color=")) {
+      parsed.color = arg.split("=")[1] || parsed.color;
       return;
     }
-    if (arg.startsWith('--background=')) {
-      parsed.background = arg.split('=')[1] || parsed.background;
+    if (arg.startsWith("--background=")) {
+      parsed.background = arg.split("=")[1] || parsed.background;
       return;
     }
-    if (arg.startsWith('--product=')) {
-      parsed.product = arg.split('=')[1] || parsed.product;
+    if (arg.startsWith("--product=")) {
+      parsed.product = arg.split("=")[1] || parsed.product;
       return;
     }
     if (!parsed.url) {
@@ -83,7 +83,10 @@ function parseArgs(args) {
   });
 
   if (!parsed.output && parsed.product) {
-    const safeName = parsed.product.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    const safeName = parsed.product
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
     parsed.output = safeName ? `${safeName}.png` : DEFAULT_OUTPUT;
   }
 
@@ -92,8 +95,8 @@ function parseArgs(args) {
 
 async function generateQRCode(options) {
   const qrOptions = {
-    errorCorrectionLevel: 'H',
-    type: 'png',
+    errorCorrectionLevel: "H",
+    type: "png",
     width: options.size,
     margin: options.margin,
     color: {
@@ -103,25 +106,28 @@ async function generateQRCode(options) {
   };
 
   if (options.terminal) {
-    const ascii = await QRCode.toString(options.url, { type: 'terminal' });
+    const ascii = await QRCode.toString(options.url, { type: "terminal" });
     console.log(ascii);
     return;
   }
 
-  const outputFile = path.resolve(process.cwd(), options.output || DEFAULT_OUTPUT);
+  const outputFile = path.resolve(
+    process.cwd(),
+    options.output || DEFAULT_OUTPUT,
+  );
   const fileExtension = path.extname(outputFile).toLowerCase();
 
-  if (fileExtension === '.svg') {
+  if (fileExtension === ".svg") {
     const svg = await QRCode.toString(options.url, {
-      type: 'svg',
-      errorCorrectionLevel: 'H',
+      type: "svg",
+      errorCorrectionLevel: "H",
       margin: options.margin,
       color: {
         dark: options.color,
         light: options.background,
       },
     });
-    fs.writeFileSync(outputFile, svg, 'utf8');
+    fs.writeFileSync(outputFile, svg, "utf8");
   } else {
     await QRCode.toFile(outputFile, options.url, qrOptions);
   }
@@ -146,7 +152,8 @@ async function generateQRCode(options) {
   try {
     await generateQRCode(options);
   } catch (error) {
-    console.error('Erro ao gerar QR Code:', error.message || error);
+    console.error("Erro ao gerar QR Code:", error.message || error);
     process.exit(1);
   }
 })();
+/**/
