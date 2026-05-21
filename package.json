@@ -1,0 +1,21 @@
+{
+  "name": "ecommerce-qr-generator",
+  "version": "1.0.0",
+  "description": "CLI para gerar QR Codes personalizados para links de e-commerce diretamente no terminal.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "generate": "node index.js"
+  },
+  "keywords": [
+    "qr-code",
+    "ecommerce",
+    "cli",
+    "terminal"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "qrcode": "^1.5.1"
+  }
+}
